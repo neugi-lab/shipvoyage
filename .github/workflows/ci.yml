@@ -1,0 +1,22 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --release
+      - name: Smoke shipvoyage binary
+        run: |
+          cargo build --release
+          test -x ./target/release/shipvoyage
+          file ./target/release/shipvoyage
