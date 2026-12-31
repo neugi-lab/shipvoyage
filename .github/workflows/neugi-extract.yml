@@ -1,0 +1,20 @@
+name: neugi-extract
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive at root
+        run: |
+          tar -tzf shipvoyage.tar.gz | head -n 100
+          tar -xzf shipvoyage.tar.gz
+          rm -f shipvoyage.tar.gz
+          git config user.name "NeuGI"
+          git config user.email "neugi@users.noreply.github.com"
+          git add -A -- ':!.github/workflows/neugi-extract.yml'
+          git status --short
+          git commit -m "feat: publish ShipVoyage, crash resume voyages at 3.1 MB peak memory" || echo "nothing to commit"
+          git push
