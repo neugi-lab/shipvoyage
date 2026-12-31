@@ -1,0 +1,10 @@
+[package]
+name = "shipvoyage"
+description = "Long coding voyages and one-command site launch for NeuGI MotherShip"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+shipcore = { path = "../shipcore" }
+serde_json = "1.0"
